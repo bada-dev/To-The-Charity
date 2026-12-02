@@ -1,203 +1,575 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB" data-type="service" data-radius="soft" data-buttons="arrow" data-motion>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>What I’ve built, and what I can build for you</title>
-<meta name="description" content="A student developer offering to build a charity’s website and system for free, using what they already built in VuliStudy.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BadaDev: free websites and systems for UK charities</title>
+<meta name="description" content="Ethan Tyagi, a student developer in the UK, builds small charities a free website and, if they want one, a booking or admin system, on accounts in the charity's own name.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BadaDev: free websites and systems for UK charities">
+<meta property="og:description" content="A free website and, if you want one, a booking or admin system, on accounts in your charity's own name.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#fbf8f3">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Instrument+Sans:wdth,wght@75..100,400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
 <style>
-  :root {
-    --paper: #fbf8f3;
-    --ink: #33302b;
-    --soft: #6f665b;
-    --rule: #e6ddd0;
-    --warm: #a0703f;
-  }
-  * { box-sizing: border-box; margin: 0; }
-  body {
-    background:
-      radial-gradient(ellipse at 82% 4%, rgba(160, 112, 63, 0.065), transparent 29rem),
-      var(--paper);
-    color: var(--ink);
-    font: 19px/1.7 "Source Serif 4", Georgia, serif;
-  }
-  img { max-width: 100%; height: auto; display: block; }
-  main { max-width: 760px; margin: 0 auto; padding: 0 22px; }
-  h1, h2, h3 { font-weight: 600; line-height: 1.2; }
-  p + p { margin-top: 1em; }
+:root {
+  --p-bg: #fbf8f3; --p-surface: #f0ede8; --p-ink: #33302b; --p-muted: #696660;
+  --p-accent: #8b5e34; --p-accent-ink: #fbf8f3; --p-action: #8b5e34; --p-action-ink: #fbf8f3;
+  --p-inv-bg: #33302b; --p-inv-surface: #3f3c37; --p-inv-ink: #fbf8f3; --p-inv-muted: #afaca7;
+  --p-inv-accent: #fbf8f3; --p-inv-accent-ink: #33302b; --p-inv-action: #fbf8f3; --p-inv-action-ink: #33302b;
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-text: "Instrument Sans", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.012em;
+  --display-tracking-xl: -0.016em;
+  --ly-scale: 1.12;
+}
+/* browser surfaces, themed from the palette */
+::selection { background: color-mix(in oklab, var(--p-accent) 24%, var(--p-bg)); color: var(--p-ink); }
+html { accent-color: var(--p-accent); caret-color: var(--p-accent); scrollbar-color: color-mix(in oklab, var(--p-ink) 28%, transparent) var(--p-bg); }
 
-  .opening { padding: 96px 0 56px; }
-  .eyebrow {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    margin-bottom: 18px;
-    color: var(--warm);
-    font: 600 11px/1.4 Arial, sans-serif;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-  }
-  .eyebrow::before {
-    content: "";
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--warm);
-    box-shadow: 0 0 0 4px rgba(160, 112, 63, 0.12);
-  }
-  .opening h1 { font-size: clamp(34px, 5.5vw, 48px); letter-spacing: -0.01em; }
-  .opening .lead { margin-top: 32px; }
-  .opening em { color: var(--warm); }
-  .film {
-    display: block;
-    width: 100%;
-    height: auto;
-    margin-top: 40px;
-    border: 1px solid rgba(160, 112, 63, 0.16);
-    border-radius: 10px;
-    background: #efe7db;
-    box-shadow: 0 10px 30px rgba(71, 53, 34, 0.07);
-  }
+/* the offer's picture: a real VuliStudy screen on its own ground */
+.shot { margin: 0; border-radius: var(--r-lg); overflow: hidden; width: 100%; height: min(680px, var(--ly-fit, 680px)); }
+.shot > picture, .still > picture { display: contents; }
+.hero__media > picture { position: absolute; inset: 0; }
+.shot > img, .shot > picture > img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
-  hr { border: 0; border-top: 1px solid var(--rule); margin: 0; }
+/* ---- the live booking demo: a real, working system inside one window ---- */
+.bk { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); margin-top: var(--s-7); border: 1px solid var(--line-strong); border-radius: var(--r-lg); background: var(--p-bg); box-shadow: 0 24px 48px -24px rgba(70, 48, 25, .22), 0 4px 12px rgba(70, 48, 25, .06); overflow: hidden; }
+.bk__pane { min-width: 0; display: flex; flex-direction: column; }
+.bk__body > * { min-width: 0; }
+.bk__switch { display: none; }
+.bk__pane + .bk__pane { border-left: 1px solid var(--line); background: var(--p-surface); }
+.bk__bar { display: flex; align-items: center; gap: var(--s-3); min-height: 52px; padding: 0 var(--s-5); border-bottom: 1px solid var(--line); font-size: var(--t-small); color: var(--muted); }
+.bk__bar strong { color: var(--ink); font-weight: 600; }
+.bk__bar .ic { --ic-s: 16px; }
+.bk__live { margin-left: auto; display: inline-flex; align-items: center; gap: var(--s-2); }
+.bk__live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #2f8a55; box-shadow: 0 0 0 3px color-mix(in oklab, #2f8a55 22%, transparent); }
+.bk__body { padding: var(--s-5); display: grid; gap: var(--s-5); align-content: start; }
+.bk__label { font-size: var(--t-small); font-weight: 600; margin-bottom: var(--s-2); }
 
-  .part { display: grid; grid-template-columns: 200px 1fr; gap: 40px; padding: 48px 0; align-items: start; }
-  .part h2 { font-size: 25px; }
-  .part h2::after, .section-title::after {
-    content: "";
-    display: block;
-    width: 34px;
-    height: 2px;
-    margin-top: 12px;
-    border-radius: 2px;
-    background: var(--warm);
-    opacity: 0.7;
-  }
-  .part p { margin-top: 10px; }
-  .part .for { color: var(--soft); }
-  .part .for b { color: var(--ink); font-weight: 600; }
-  .phone {
-    background: #262321;
-    border: 1px solid rgba(160, 112, 63, 0.2);
-    border-radius: 26px;
-    padding: 7px;
-    box-shadow: 0 9px 24px rgba(43, 35, 27, 0.11);
-  }
-  .phone img { border-radius: 20px; }
-  .browser { border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; background: #fff; }
-  .browser::before { content: ""; display: block; height: 18px; background: #eee8df; }
+.bk__mini { font: inherit; color: inherit; cursor: pointer; }
 
-  .section-title { font-size: 28px; padding: 56px 0 8px; }
-  .section-intro { color: var(--soft); padding-bottom: 8px; }
+.bk__sum { flex: 1 1 260px; display: grid; align-content: center; gap: 2px; padding: var(--s-2) var(--s-4); border-radius: var(--r-md); background: var(--p-surface); font-size: var(--t-small); }
+.bk__sum .bk__hint { color: var(--muted); }
+.bk__sum strong { font-weight: 600; }
+.bk__form { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--s-4) var(--s-3); align-items: end; }
+.bk__form > * { grid-column: 1 / -1; }
+.bk__form > .f-half { grid-column: span 3; }
+.bk__form > .f-third { grid-column: span 2; }
+.bk__form .field { gap: 6px; }
+.bk__form .btn-row { grid-column: 1 / -1; margin: 0; }
+.bk__msg { min-height: 1.5em; font-size: var(--t-small); }
+.bk__msg.is-err { color: #a13a22; }
+.bk__msg.is-ok { color: #276e45; }
+.bk__stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-2); }
+.bk__stat { padding: var(--s-3); border-radius: var(--r-md); background: var(--p-bg); border: 1px solid var(--line); }
+.bk__stat b { display: block; font: 400 34px/1.05 var(--font-display); font-variant-numeric: tabular-nums; }
+.bk__stat span { font-size: 12px; color: var(--muted); }
+.bk__list { display: grid; align-content: start; gap: var(--s-2); max-height: 292px; overflow: auto; padding-right: 2px; overscroll-behavior: contain; }
+.bk__item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--s-3); padding: var(--s-3); border-radius: var(--r-md); background: var(--p-bg); border: 1px solid var(--line); transition: border-color .4s, box-shadow .4s; }
+.bk__item.is-new { border-color: var(--p-accent); box-shadow: 0 0 0 3px color-mix(in oklab, var(--p-accent) 18%, transparent); }
+.bk__item p { font-size: var(--t-small); color: var(--muted); grid-column: 1; }
+.bk__item .bk__who { font-weight: 600; }
+.bk__acts { grid-column: 2; grid-row: 1 / span 2; display: flex; gap: 6px; align-items: center; }
+.bk__mini { border: 1px solid var(--line-strong); background: var(--p-bg); border-radius: var(--r-sm); padding: 6px 10px; font-size: 13px; font-weight: 500; transition: background-color .15s, border-color .15s; }
+.bk__mini:hover { border-color: var(--ink); }
+.bk__mini--ok { background: var(--p-accent); border-color: var(--p-accent); color: var(--p-accent-ink); }
+.bk__mini--ok:hover { background: color-mix(in oklab, var(--p-accent) 86%, var(--ink)); }
+.bk__chip { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 500; vertical-align: 1px; }
+.bk__chip--wait { background: #f6e3c4; color: #6d4512; }
+.bk__chip--ok { background: #d9ecdf; color: #22603c; }
+.footer__legal .socials a { justify-content: center; align-items: center; }
+.demo__intro { display: grid; justify-items: start; gap: var(--s-4); }
+.bk__tools { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: end; }
+.bk__tools .field { width: 120px; gap: 6px; }
+.bk__tools .ic { --ic-s: 16px; }
+.bk__lock { display: grid; gap: var(--s-4); max-width: 360px; padding-top: var(--s-6); }
+.bk__body.is-locked { grid-template-rows: minmax(0, 1fr); }
+.bk__gate { display: grid; min-height: 0; }
+.bk__gate > * { grid-area: 1 / 1; min-width: 0; }
+.bk__peek { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: var(--s-6); align-content: start; overflow: hidden; filter: blur(5px) saturate(.7); opacity: .5; pointer-events: none; user-select: none; }
+.bk__gate .bk__lock { position: relative; z-index: 1; align-self: start; justify-self: center; width: min(100%, 380px); max-width: none; margin-top: var(--s-8); padding: var(--s-6); border: 1px solid var(--line); border-radius: var(--r-lg); background: #fffdf9; box-shadow: 0 18px 48px -18px rgba(70, 48, 25, .35); }
+.bk__lock .ic { --ic-s: 28px; color: var(--p-accent); }
+.bk__pane:last-child .bk__body { flex: 1; grid-template-rows: auto minmax(0, 1fr) auto auto; }
+.bk__pane:last-child .bk__list { max-height: 460px; }
+.bk__pane:last-child .bk__body.is-locked { grid-template-rows: minmax(0, 1fr); }
+/* side by side (from 1280px; narrower, the two sides stack): signed out, the staff side takes the form's
+   height, so the blurred preview behind the sign-in can't stretch the box and leave a gap under the form.
+   Signed in, the list scrolls in a fixed height so both sides stay about level */
+@media (min-width: 1280px) {
+  .bk__pane:last-child:has(> .bk__body.is-locked) { contain: size; }
+  .bk__pane:last-child .bk__list { max-height: 160px; }
+  .bk__gate .bk__lock { margin-top: var(--s-2); }
+}
+/* a laptop: equal halves, so the staff tools fit on one row and the two sides stay level */
+@media (min-width: 1280px) and (max-width: 1439px) {
+  .bk { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 640px) and (max-width: 1279px) {
+  #demo .bk { flex: 1 1 auto; grid-template-rows: auto minmax(0, 1fr); }
+  .bk__pane:last-child .bk__peek .bk__list { max-height: 330px; }
+}
+.statement > .wrap { justify-content: center; }
+.statement .mo-wh__text { font-size: clamp(2.25rem, 4.4vw, 4.25rem); line-height: 1.1; max-width: 18em; }
+.statement__by { margin-top: var(--s-7); font-size: var(--t-small); font-weight: 600; color: var(--muted); }
+.bk__empty { padding: var(--s-4); text-align: center; font-size: var(--t-small); color: var(--muted); border: 1px dashed var(--line-strong); border-radius: var(--r-md); }
+@media (max-width: 1279px) {
+  .bk { grid-template-columns: minmax(0, 1fr); }
+  .bk__pane + .bk__pane { border-left: 0; border-top: 1px solid var(--line); }
+}
+@media (max-width: 639px) {
+  .bk__switch { display: flex; gap: 4px; padding: 6px; border-bottom: 1px solid var(--line); background: var(--p-surface); }
+  .bk__switch button { flex: 1; min-height: 44px; border: 0; border-radius: var(--r-md); background: transparent; font: inherit; font-weight: 500; color: var(--muted); cursor: pointer; }
+  .bk__switch button[aria-pressed="true"] { background: var(--p-bg); color: var(--ink); box-shadow: 0 1px 3px rgba(70, 48, 25, .16); }
+  .bk:not([data-view="staff"]) > .bk__pane:last-child, .bk[data-view="staff"] > .bk__pane:nth-child(2) { display: none; }
+  .bk__pane + .bk__pane { border-top: 0; }
+  .bk__body { padding: var(--s-4); }
+  .bk__bar { padding: 0 var(--s-4); }
 
-  .closing { padding: 56px 0 72px; }
-  .closing h2 { font-size: clamp(30px, 4.6vw, 40px); margin-bottom: 24px; }
-  .note { margin-top: 36px; font-size: 15px; color: var(--soft); }
-  .site-note {
-    max-width: 760px;
-    margin: 0 auto;
-    padding: 17px 22px 24px;
-    border-top: 1px solid var(--rule);
-    color: #8a8177;
-    font: 11px/1.6 Arial, sans-serif;
-    text-align: center;
-  }
+  .bk__form > .f-third { grid-column: span 3; }
+  .bk__form > :is(.f-half, .f-date) { grid-column: 1 / -1; }
+  .bk__stats { gap: 6px; }
+  .bk__stat b { font-size: 28px; }
+  .bk__body { gap: var(--s-4); }
+}
 
-  @media (max-width: 640px) {
-    body { font-size: 18px; }
-    .opening { padding: 56px 0 40px; }
-    .part { grid-template-columns: 1fr; gap: 20px; padding: 36px 0; }
-    .part .shot { max-width: 210px; }
+/* ---- how the free plan stays awake: a still diagram with the real marks ---- */
+.awake { display: grid; align-content: center; gap: 0; padding: var(--s-7); border-radius: var(--r-lg); background: var(--p-surface); min-height: 100%; }
+.awake__node { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: var(--s-4); align-items: center; padding: var(--s-4) var(--s-5); border-radius: var(--r-md); background: var(--p-bg); border: 1px solid var(--line); box-shadow: 0 10px 24px -14px rgba(70, 48, 25, .28); }
+.awake__node > span:first-child { display: grid; place-items: center; width: 56px; height: 56px; border-radius: var(--r-md); background: var(--p-surface); }
+.awake__node .ic-svg { --ic-s: 28px; color: var(--p-accent); }
+.awake__node b { display: block; font-weight: 600; }
+.awake__node small { display: block; color: var(--muted); font-size: var(--t-small); }
+.awake__link { display: flex; align-items: center; gap: var(--s-3); height: 64px; padding-left: calc(var(--s-5) + 27px); font-size: var(--t-small); color: var(--muted); }
+.awake__link::before { content: ""; width: 2px; align-self: stretch; background: repeating-linear-gradient(to bottom, var(--p-accent) 0 6px, transparent 6px 11px); }
+.awake__own { margin-top: var(--s-5); padding-top: var(--s-4); border-top: 1px solid var(--line-strong); font-size: var(--t-small); color: var(--muted); display: flex; gap: var(--s-3); align-items: center; }
+.awake__own .ic { --ic-s: 20px; }
+@media (max-width: 639px) { .awake { padding: var(--s-5); } }
+
+/* ---- four steps, set in type ---- */
+.howto { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); margin-top: var(--s-7); counter-reset: step; }
+.howto + .btn-row { margin-top: var(--s-7); }
+.howto li { list-style: none; display: flex; flex-direction: column; }
+.howto li::before { counter-increment: step; content: counter(step); display: block; margin: var(--s-4) 0 var(--s-2); font: 400 44px/1 var(--font-display); color: var(--p-accent); }
+/* each step's small picture: the screen it leads to, drawn as UI on the surface ground */
+.hc { order: -1; height: 200px; padding: var(--s-4); border-radius: var(--r-lg); background: var(--p-surface); overflow: hidden; }
+.hc__win { display: grid; align-content: start; gap: 8px; height: 100%; padding: var(--s-4); border: 1px solid var(--line); border-radius: var(--r-md); background: #fffdf9; box-shadow: 0 10px 24px -16px rgba(70, 48, 25, .3); font-size: 13px; line-height: 1.35; }
+.hc__line { display: flex; gap: var(--s-2); padding-bottom: 6px; border-bottom: 1px solid var(--line); white-space: nowrap; overflow: clip; text-overflow: ellipsis; }
+.hc__line span, .hc__set span, .hc__acct span { color: var(--muted); }
+.hc__btn { justify-self: start; align-self: end; padding: 6px 12px; border-radius: var(--r-sm); background: var(--p-accent); color: var(--p-accent-ink); font-weight: 600; font-size: 12px; }
+.hc__url { display: flex; align-items: center; gap: 4px; padding: 5px 8px; border-radius: 999px; background: var(--p-surface); font-size: 11px; color: var(--muted); }
+.hc__url i { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--line-strong); }
+.hc__url span { margin-left: 6px; white-space: nowrap; overflow: clip; text-overflow: ellipsis; }
+.hc__title { font: 400 22px/1.1 var(--font-display); }
+.hc__fields { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 6px; }
+.hc__fields span { padding: 5px 8px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--p-bg); font-size: 11px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hc__win--list { align-content: space-evenly; }
+.hc__acct { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 var(--s-3); align-items: center; }
+.hc__acct .ic { --ic-s: 20px; grid-row: span 2; }
+.hc__acct span { font-size: 12px; }
+.hc__head { display: flex; align-items: center; gap: 6px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-weight: 600; }
+.hc__head .ic { color: var(--p-accent); }
+.hc__set { display: flex; justify-content: space-between; align-items: center; gap: var(--s-2); }
+.hc__toggle { position: relative; width: 30px; height: 18px; border-radius: 999px; background: #2f8a55; }
+.hc__toggle::after { content: ""; position: absolute; top: 2px; right: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; }
+.howto h3 { font: 500 var(--t-lead)/1.35 var(--font-text); margin-bottom: var(--s-2); }
+@media (max-width: 1023px) { .howto { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s-7); } }
+@media (max-width: 639px) {
+  .howto { grid-template-columns: minmax(0, 1fr); margin-top: var(--s-6); row-gap: var(--s-6); }
+  .howto li::before { font-size: 36px; margin: var(--s-4) 0 var(--s-2); }
+  .howto li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: var(--s-3) var(--s-3); align-items: baseline; }
+  .howto li::before { margin: 0; font-size: 32px; }
+  .howto li .hc { grid-column: 1 / -1; }
+  .howto li p { grid-column: 1 / -1; }
+  .hc { height: auto; padding: var(--s-3); }
+  .hc__win { height: auto; }
+  .howto { row-gap: var(--s-5); }
+  .howto li { row-gap: var(--s-2); }
+  #offer > .wrap { flex: 1 1 auto; grid-template-rows: auto minmax(0, 1fr); align-content: stretch; }
+  #offer .shot { aspect-ratio: auto; height: auto; min-height: 320px; }
+}
+/* the ways to reach Ethan, each with its real mark */
+.reach { display: grid; gap: var(--s-1); margin-top: var(--s-6); padding: 0; list-style: none; }
+.reach li { display: flex; align-items: center; gap: var(--s-3); min-height: 44px; }
+.reach a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 639px) { #faq .faq { margin-top: var(--s-6); } }
+.reach .ic { --ic-s: 24px; width: auto; height: 24px; }
+
+/* ---- the games: one still of AREA FIFTEEN, big ---- */
+.still { margin: 0; border-radius: var(--r-lg); overflow: hidden; width: 100%; height: min(680px, var(--ly-fit, 680px)); background: #0b0b0d; }
+@media (max-width: 1023px) { .still, .shot { aspect-ratio: 4 / 3; height: auto; margin-top: var(--s-7); } }
+.still > img, .still > picture > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ext { display: inline-flex; align-items: center; gap: var(--s-2); }
+.ext .ic { --ic-s: 20px; }
+
+/* ---- buttons that feel like buttons: a darker fill sweeps across on hover and leaves the other way,
+   the button rises 2px on a soft shadow of its own colour, a press gives and springs back. The small
+   controls in the demo ease and press the same way. Reduced motion: the fill fades, nothing moves */
+:root { --b-ease: cubic-bezier(.22, 1, .36, 1); --b-spring: cubic-bezier(.34, 1.5, .64, 1); }
+html:not([data-motion="off"]) .btn,
+html:not([data-motion="off"]) .btn:hover {
+  transition: transform 420ms var(--b-spring), box-shadow 420ms var(--b-ease), background-color 320ms var(--b-ease),
+              color 320ms var(--b-ease), border-color 320ms var(--b-ease);
+}
+html:not([data-motion="off"]) .btn:active { transition-duration: 110ms; transition-timing-function: var(--b-ease); }
+html:not([data-motion="off"]) .btn--primary {
+  --b-sweep: color-mix(in oklab, var(--action) 74%, var(--ink));
+  --b-shadow: color-mix(in oklab, var(--action) 85%, transparent);
+  overflow: hidden; isolation: isolate; box-shadow: 0 0 0 0 transparent;
+}
+/* on the dark hero the button is cream: its fill warms toward the brand brown, its shadow is a dark one */
+html:not([data-motion="off"]) .hero .btn--primary { --b-sweep: color-mix(in oklab, var(--action) 72%, var(--p-accent)); --b-shadow: rgba(14, 11, 8, .7); }
+html:not([data-motion="off"]) .btn--primary::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background: var(--b-sweep);
+  transform: scaleX(0); transform-origin: right center; transition: transform 520ms var(--b-ease);
+}
+html:not([data-motion="off"]) .btn--primary:is(:hover, :active) { background: var(--action); }
+html:not([data-motion="off"]) .btn--primary:focus-visible::before { transform: scaleX(1); transform-origin: left center; }
+html:not([data-motion="off"]) .btn::after { transition: transform 460ms var(--b-spring); }
+html:not([data-motion="off"]) .btn .m-arrow :is(.m-arrow__stem, .m-arrow__head) { transition-duration: 420ms; transition-timing-function: var(--b-ease); }
+/* the second action is words with a line under them: the ink line draws across the rest line */
+html[data-buttons="arrow"] .btn--secondary, html[data-buttons="arrow"] .btn-row > .btn--secondary { text-decoration: none; }
+html[data-buttons="arrow"] .btn--secondary:is(:hover, :active, :focus-visible) { background: none; border-color: transparent; }
+.btn__label {
+  padding-bottom: 3px; background-repeat: no-repeat;
+  background-image: linear-gradient(currentColor, currentColor), linear-gradient(var(--line-strong), var(--line-strong));
+  background-size: 0% 1.5px, 100% 1px; background-position: right 0 bottom 0, 0 100%;
+  transition: background-size 460ms var(--b-ease);
+}
+.btn--secondary:is(:hover, :focus-visible) .btn__label { background-size: 100% 1.5px, 100% 1px; background-position: left 0 bottom 0, 0 100%; }
+@media (hover: hover) and (pointer: fine) {
+  html:not([data-motion="off"]) .btn--primary:hover::before { transform: scaleX(1); transform-origin: left center; }
+  html:not([data-motion="off"]) .btn--primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 26px -12px var(--b-shadow), 0 3px 8px -4px var(--b-shadow);
   }
+  html:not([data-motion="off"]) .btn--xl:hover { transform: translateY(-3px); }
+  html:not([data-motion="off"]) .btn:hover::after { transform: translateX(4px); }
+  html:not([data-motion="off"]) .btn--primary:active { transform: translateY(0) scale(.97); box-shadow: 0 4px 10px -6px var(--b-shadow); }
+  html:not([data-motion="off"]) .btn--secondary:active { transform: scale(.97); }
+}
+html:not([data-motion="off"]) :is(.bk__mini, .bk__switch button, .nav__toggle) {
+  transition: transform 380ms var(--b-spring), background-color 280ms var(--b-ease), border-color 280ms var(--b-ease),
+              color 280ms var(--b-ease), box-shadow 280ms var(--b-ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  html:not([data-motion="off"]) :is(button.bk__mini):hover {
+    transform: translateY(-2px); box-shadow: 0 8px 16px -12px rgba(70, 48, 25, .55);
+  }
+}
+html:not([data-motion="off"]) :is(button.bk__mini, .bk__switch button, .nav__toggle):active {
+  transform: scale(.94); box-shadow: none; transition-duration: 110ms; transition-timing-function: var(--b-ease);
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion="off"]) :is(.btn, .bk__mini, .bk__switch button, .nav__toggle):is(*, :hover, :active),
+  html:not([data-motion="off"]) .btn:hover::after { transform: none !important; }
+  html:not([data-motion="off"]) .btn--primary::before { transform: none !important; opacity: 0; transition: opacity 260ms var(--b-ease); }
+  html:not([data-motion="off"]) .btn--primary:is(:hover, :focus-visible, :active)::before { opacity: 1; }
+}
+/* VuliStudy's pinned stage starts its heading where every other section does, not centred in the screen */
+main #work[data-moment].is-live > .mo-pc__grid { align-content: start; padding-top: var(--padt, 120px); }
 </style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js"><link rel="modulepreload" href="assets/moments/lib.js"><link rel="modulepreload" href="assets/moments/pinned-chapters/moment.js"><link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
 </head>
 <body>
-<main>
-
-  <section class="opening">
-    <div class="eyebrow">A little about what I can build</div>
-    <h1>What I’ve built, and what I can build for you</h1>
-    <div class="lead">
-      <p>Hello, and thank you for taking a moment to read this.</p>
-      <p>I’m a student, and I built an app called VuliStudy entirely on my own. It helps people study: they keep a little buddy happy by focusing, earn coins, climb a leaderboard and study together in group chats. Real people use it, and I look after every part of it myself, from the design and the code to the server and database it runs on.</p>
-      <p>I’m not an average student programmer. I didn’t follow a tutorial and stop. I designed the whole thing, wrote the server, secured the logins, kept people’s data private and made it work as a phone app and a browser extension.</p>
-      <p>Now I want to use that for something that matters. <em>I want real experience building something useful</em>, and I can’t think of anything more useful than helping the people who help others. So I’d love to build your website and the system behind it, for free.</p>
-      <p>Here’s a short look at the app, followed by the parts of VuliStudy that already work today and what each one could do for you.</p>
+<!-- kind: service (Ethan Tyagi, BadaDev: free websites and systems for small UK charities)
+     deal: hero film; brand palette from the client's own colours (#fbf8f3 / #33302b / #8b5e34, the old site and the
+     film's poster), pairing instrument-serif; nav-mega; footer-columns; close-type; rhythm space; buttons arrow; mark ring;
+     moments pinned-chapters (VuliStudy, #work) and word-highlight (#why). No effect: a service page. -->
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="ring" aria-hidden="true"></span>BadaDev</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="#offer">What I build <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">For your charity</p>
+              <a href="#offer">Websites and systems<span>Bookings, rotas, hours and stock</span></a>
+              <a href="#demo">The booking demo<span>Working, right on this page</span></a>
+              <a href="#hosting">Hosting and costs<span>Free to run, never asleep</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">My work</p>
+              <a href="#work">VuliStudy<span>The app I built alone</span></a>
+              <a href="#games">Games<span>AREA FIFTEEN and two more</span></a>
+              <a href="#how">How it works<span>From your email to handover</span></a>
+            </div>
+            <a class="menu-card span-3 start-10" href="#games">
+              <div class="panel"><img class="frame__img" src="img/itch.jpg" alt="Ethan's badadev page on itch.io, listing AREA FIFTEEN and BlindSight" width="640" height="444" loading="lazy"></div>
+              <span class="t-card">My itch.io page</span>
+              <span class="t-small muted">Games, apps and the community</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#demo">Demo</a></div>
+      <div class="nav__item"><a class="nav__link" href="#hosting">Hosting</a></div>
+      <div class="nav__item"><a class="nav__link" href="#faq">Questions</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="mailto:thebadadev@gmail.com?subject=A%20website%20for%20our%20charity">Email Ethan</a>
     </div>
-    <video class="film" src="video/vulistudy-charity.mp4" poster="video/poster.jpg" controls playsinline preload="metadata" width="1920" height="1080"></video>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--film" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text hero__in">
+      <div class="hero__media hero__fill">
+        <picture>
+          <source media="(max-width: 639px)" srcset="img/hero-phone.jpg" width="709" height="1500">
+          <source media="(max-width: 1023px)" srcset="img/hero-tablet.jpg" width="1140" height="1500">
+          <img src="img/hero.jpg" srcset="img/hero-1600.jpg 1600w, img/hero.jpg 2400w" sizes="calc(100vw - 160px)" alt="Three VuliStudy screens: the focus timer with its buddy, the world leaderboard and a group chat" width="2400" height="1500" fetchpriority="high">
+        </picture>
+        <div class="hero__over">
+          <div>
+            <h1 id="hero-h">Free websites and systems for UK charities</h1>
+            <p class="hero__lead">I'm Ethan, a Year 11 developer. I'll build your charity's website and, if you want one, the booking or admin system behind it. It runs on accounts in your name and costs you nothing.</p>
+            <div class="btn-row"><a class="btn btn--primary" href="mailto:thebadadev@gmail.com?subject=A%20website%20for%20our%20charity">Email Ethan</a><a class="btn btn--secondary" href="#demo"><span class="btn__label">Try the booking demo</span></a></div>
+          </div>
+          <a class="ly-play" href="video/vulistudy-charity.mp4" data-film="video/vulistudy-charity.mp4">
+            <span class="ly-play__disc"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4.5 2.6v12.8c0 .8.9 1.3 1.6.9l10.3-6.4c.6-.4.6-1.3 0-1.7L6.1 1.7c-.7-.4-1.6.1-1.6.9Z" fill="currentColor"/></svg></span>
+            <span class="ly-play__label">Play the film<small>VuliStudy in 20 seconds</small></span>
+          </a>
+        </div>
+      </div>
+    </div></div>
   </section>
 
-  <hr>
-
-  <section class="part">
-    <div class="shot phone"><img src="images/admin.png" alt="The admin access prompt in VuliStudy" width="824" height="1784"></div>
-    <div>
-      <h2>Accounts and secure login</h2>
-      <p>In VuliStudy, everyone signs in with a password, and there’s a separate admin area that only I can open.</p>
-      <p class="for"><b>For you:</b> a staff-only area, so only your team can see and change the records that matter.</p>
+  <section class="section" id="offer" style="--hm: 2" aria-labelledby="offer-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5">
+        <div class="section-head">
+          <h2 id="offer-h">What I can build for your charity</h2>
+          <p>A website first. Then, only if you want it, a proper system behind it for the job that takes up most of your week.</p>
+        </div>
+        <ul class="rows">
+          <li><span class="rows__name">A website</span><p>Any name you like, on your own domain, in your own words.</p><span class="rows__value">Free</span></li>
+          <li><span class="rows__name">Bookings</span><p>Hall hire, sessions and club nights, with double bookings stopped.</p><span class="rows__value">Free, optional</span></li>
+          <li><span class="rows__name">A staff and volunteer area</span><p>A secure admin site behind a sign-in, so your records stay private.</p><span class="rows__value">Free, optional</span></li>
+          <li><span class="rows__name">Hours and stock</span><p>Volunteer hours, kit or food bank stock, totalled when you need it.</p><span class="rows__value">Free, optional</span></li>
+          <li><span class="rows__name">Messages</span><p>Staff and volunteers in one place, not spread over personal phones.</p><span class="rows__value">Free, optional</span></li>
+        </ul>
+      </div>
+      <figure class="shot span-6 start-7"><picture><source media="(max-width: 639px)" srcset="img/offer-phone.jpg" width="700" height="1250"><source media="(max-width: 1023px)" srcset="img/offer-wide-720.jpg 720w, img/offer-wide.jpg 1200w" sizes="(max-width: 639px) calc(100vw - 48px), calc(100vw - 96px)" width="1200" height="900"><img src="img/offer.jpg" alt="VuliStudy's statistics screen: total hours, streaks, best session and a goal for the day" width="1200" height="1500" loading="lazy"></picture></figure>
     </div>
   </section>
 
-  <hr>
+  <section class="section" id="demo" style="--h: 1; --hm: 1" aria-labelledby="demo-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <h2 id="demo-h" class="span-5">Try a hall booking system, live on this page</h2>
+        <div class="span-6 start-7 demo__intro">
+          <p>Book the hall as a visitor would, then sign in as staff and approve it. It's real code running in your browser, so nothing you type leaves this page. Open it in two tabs and they stay in step.</p>
+          <button class="bk__mini" type="button" data-fill>Add example data</button>
+        </div>
+      </div>
 
-  <section class="part">
-    <div class="shot phone"><img src="images/leaderboard.png" alt="The VuliStudy leaderboard" width="824" height="1784"></div>
-    <div>
-      <h2>Coins, totals and leaderboards</h2>
-      <p>The server counts every minute studied and every coin earned, then ranks people all-time, weekly and among friends.</p>
-      <p class="for"><b>For you:</b> tracking bookings, stock or volunteer hours, with up-to-date numbers whenever you need them.</p>
+      <div class="bk ui" data-ui data-demo>
+        <div class="bk__switch" role="group" aria-label="Choose a view"><button type="button" data-view="visitor" aria-pressed="true">Visitor view</button><button type="button" data-view="staff" aria-pressed="false">Staff view</button></div>
+        <div class="bk__pane" aria-labelledby="bk-pub">
+          <div class="bk__bar"><strong id="bk-pub">What visitors see</strong><span>Book the hall</span><span class="bk__live">Live</span></div>
+          <div class="bk__body">
+            <form class="bk__form" data-book novalidate>
+              <div class="field f-half"><label for="bk-name">Your name or group</label><input id="bk-name" name="who" type="text" autocomplete="name" maxlength="60" required></div>
+              <div class="field f-half"><label for="bk-email">Email</label><input id="bk-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="80" required></div>
+              <div class="field f-half"><label for="bk-what">What it's for</label>
+                <select id="bk-what" name="what"><option>Club or class</option><option>Party</option><option>Meeting</option><option>Other</option></select></div>
+              <div class="field f-half"><label for="bk-room">Room</label><select id="bk-room" data-room><option value="hall">Main hall</option><option value="room">Small room</option></select></div>
+              <div class="field f-third f-date"><label for="bk-date">Date</label><input id="bk-date" type="date" data-date required></div>
+              <div class="field f-third"><label for="bk-start">Start time</label><select id="bk-start" data-start></select></div>
+              <div class="field f-third"><label for="bk-len">For</label><select id="bk-len" data-len></select></div>
+              <div class="bk__sum" data-sum aria-live="polite"></div>
+              <div class="btn-row"><button class="btn btn--primary" type="submit">Request the booking</button></div>
+            </form>
+            <p class="bk__msg" role="status" data-book-msg></p>
+          </div>
+        </div>
+
+        <div class="bk__pane" aria-labelledby="bk-staff">
+          <div class="bk__bar"><svg class="ic ic-svg ic-24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><strong id="bk-staff">What your team sees</strong><span>Staff only</span></div>
+          <div class="bk__body" data-staff></div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <hr>
-
-  <section class="part">
-    <div class="shot phone"><img src="images/chat.png" alt="A VuliStudy group chat" width="824" height="1784"></div>
-    <div>
-      <h2>Chats</h2>
-      <p>People make group chats, invite friends and run a shared timer so the whole group studies together.</p>
-      <p class="for"><b>For you:</b> messages between staff and volunteers, kept in one place instead of scattered across personal phones.</p>
+  <section class="section" id="work" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="work-h">
+    <div class="wrap mo-pc__grid">
+      <div class="mo-pc__text">
+        <h2 id="work-h">VuliStudy, the app I built on my own</h2>
+        <ol class="mo-pc__steps">
+          <li class="mo-pc__step">
+            <h3>Sign-in security and a separate admin area</h3>
+            <p>Everyone signs in, and the admin area opens only with its own code. For you: a staff area only your team can open.</p>
+            <figure class="mo-pc__visual"><img src="img/v-admin.jpg" srcset="img/v-admin-640.jpg 640w, img/v-admin.jpg 1280w" sizes="(max-width: 639px) calc(100vw - 48px), (max-width: 1023px) calc(100vw - 96px), 44vw" alt="VuliStudy's home screen beside its admin access prompt" width="1280" height="960" loading="lazy"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Study hours and leaderboards, counted by the server</h3>
+            <p>Every minute and coin is counted, then ranked by week and all time. For you: bookings, hours or stock, always up to date.</p>
+            <figure class="mo-pc__visual"><img src="img/v-board.jpg" srcset="img/v-board-640.jpg 640w, img/v-board.jpg 1280w" sizes="(max-width: 639px) calc(100vw - 48px), (max-width: 1023px) calc(100vw - 96px), 44vw" alt="The VuliStudy world leaderboard beside the statistics screen" width="1280" height="960" loading="lazy"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Group chats that help people study together</h3>
+            <p>People make groups, chat and study together on one timer. For you: messages between staff and volunteers in one place.</p>
+            <figure class="mo-pc__visual"><img src="img/v-chat.jpg" srcset="img/v-chat-640.jpg 640w, img/v-chat.jpg 1280w" sizes="(max-width: 639px) calc(100vw - 48px), (max-width: 1023px) calc(100vw - 96px), 44vw" alt="A VuliStudy group chat beside the shop where coins buy carrots for the buddy" width="1280" height="960" loading="lazy"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Free and paid plans, checked every time</h3>
+            <p>VuliStudy+ members see more, and the server checks who is who. For you: staff, volunteers and admins each see what they need.</p>
+            <figure class="mo-pc__visual"><img src="img/v-plus.jpg" srcset="img/v-plus-640.jpg 640w, img/v-plus.jpg 1280w" sizes="(max-width: 639px) calc(100vw - 48px), (max-width: 1023px) calc(100vw - 96px), 44vw" alt="The VuliStudy+ members area with analytics, and the VuliAi study plan panel" width="1280" height="960" loading="lazy"></figure>
+          </li>
+        </ol>
+      </div>
+      <div class="mo-pc__visuals frame"></div>
     </div>
   </section>
 
-  <hr>
-
-  <section class="part">
-    <div class="shot phone"><img src="images/premium.png" alt="The VuliStudy+ members area" width="824" height="1784"></div>
-    <div>
-      <h2>Different levels of access</h2>
-      <p>Free members and VuliStudy+ members see different things, and the server checks which is which every time.</p>
-      <p class="for"><b>For you:</b> different permissions for staff, volunteers and admins, so each person sees exactly what they need.</p>
+  <section class="section" id="games" aria-labelledby="games-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5">
+        <div class="section-head">
+          <h2 id="games-h">Games, apps and a community</h2>
+          <p>Outside VuliStudy I make games and run my own corner of the internet.</p>
+        </div>
+        <ul class="rows">
+          <li><span class="rows__name">AREA FIFTEEN</span><p>Fully voice-acted horror set near Area 51, 16 chapters, the first 6 free in your browser.</p></li>
+          <li><span class="rows__name">BlindSight and Faster Than Fear</span><p>Two shorter horror games.</p></li>
+          <li><span class="rows__name">VuliTab and VuliBeats</span><p>Two more apps. VuliBeats is open source.</p></li>
+          <li><span class="rows__name">A Discord community</span><p>Over 970 members, run by me.</p></li>
+        </ul>
+        <p style="margin-top: var(--s-5)"><a class="link ext" href="https://badadev.itch.io/"><img loading="lazy" class="ic ic-20" src="assets/icons/itchdotio.svg" alt="" width="20" height="18">See my games on itch.io</a></p>
+      </div>
+      <figure class="still span-6 start-7"><picture><source media="(min-width: 1024px)" srcset="img/area-fifteen-tall-640.jpg 640w, img/area-fifteen-tall.jpg 1000w" sizes="44vw" width="1000" height="1080"><img src="img/area-fifteen.jpg" srcset="img/area-fifteen-720.jpg 720w, img/area-fifteen.jpg 1200w" sizes="(max-width: 639px) calc(100vw - 48px), calc(100vw - 96px)" alt="AREA FIFTEEN: a torch lights an Area 51 no-trespassing sign on a fence at night" width="1200" height="900" loading="lazy"></picture></figure>
     </div>
   </section>
 
-  <hr>
-
-  <section class="part">
-    <div class="shot phone"><img src="images/stats.png" alt="The VuliStudy statistics page" width="824" height="1784"></div>
-    <div>
-      <h2>A live database, always on</h2>
-      <p>VuliStudy runs on Render with a Supabase database, day and night, and I keep it running myself.</p>
-      <p class="for"><b>For you:</b> your system running for free on accounts in your charity’s name, so it belongs to you from day one.</p>
+  <section class="section" id="how" style="--hm: 2" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="how-h">How it works, in four steps</h2>
+        <p>No forms, no contracts. A short call or a meet is welcome at any point.</p>
+      </div>
+      <ol class="howto">
+        <li><div class="hc" role="img" aria-label="An email to Ethan about the job that takes up most of the week"><div class="hc__win"><div class="hc__line"><span>To</span>thebadadev@gmail.com</div><div class="hc__line"><span>Subject</span>Our hall bookings</div><p class="hc__text">We take bookings by phone and a paper diary. It eats most of our week.</p><span class="hc__btn">Send</span></div></div><h3>Contact me with the job</h3><p>Email me the job that takes up most of your week: bookings, rotas, sign-ups or stock.</p></li>
+        <li><div class="hc" role="img" aria-label="A working prototype of the booking system, open in a browser"><div class="hc__win"><div class="hc__url"><i></i><i></i><i></i><span>your-charity.onrender.com</span></div><b class="hc__title">Book the hall</b><div class="hc__fields"><span>Wed 2 Dec</span><span>10:00</span><span>3 hours</span></div><span class="hc__btn">Request the booking</span></div></div><h3>Try a prototype of the system</h3><p>I build a working first version, so you can try it before you decide anything.</p></li>
+        <li><div class="hc" role="img" aria-label="GitHub, Render and Supabase accounts, each owned by your charity"><div class="hc__win hc__win--list"><div class="hc__acct"><img loading="lazy" class="ic ic-20 ic-ink" src="assets/icons/github.svg" alt="" width="20" height="20"><b>GitHub</b><span>Owner: your charity</span></div><div class="hc__acct"><img loading="lazy" class="ic ic-20 ic-ink" src="assets/icons/render.svg" alt="" width="20" height="20"><b>Render</b><span>Owner: your charity</span></div><div class="hc__acct"><img loading="lazy" class="ic ic-20" src="assets/icons/supabase.svg" alt="" width="19" height="20"><b>Supabase</b><span>Owner: your charity</span></div></div></div><h3>Own the accounts, in your charity's name</h3><p>We set up free GitHub, Render and Supabase accounts in your charity's name, and I build on those.</p></li>
+        <li><div class="hc" role="img" aria-label="Your admin page, with a switch for taking bookings and the hire rate"><div class="hc__win"><div class="hc__head"><svg class="ic ic-svg ic-16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Admin</div><div class="hc__set"><span>Bookings open</span><i class="hc__toggle"></i></div><div class="hc__set"><span>Hire rate an hour</span><b>£12</b></div><span class="hc__btn">Save changes</span></div></div><h3>Run the website yourself</h3><p>Your admin area has the controls for everyday changes. If a small bug turns up, I fix it.</p></li>
+      </ol>
+      <div class="btn-row"><a class="btn btn--primary" href="mailto:thebadadev@gmail.com?subject=A%20website%20for%20our%20charity">Email Ethan</a></div>
     </div>
   </section>
 
-  <hr>
-
-  <h2 class="section-title">What it would cost you</h2>
-  <p class="section-intro">Nothing. I’m not asking to be paid. Everything would sit on Render and Supabase accounts in your charity’s name, on their free plans, so it costs nothing to run and you keep full control. It does not mean the websites will be extremely slow. They might face small second delays, and nothing else. We’d start with whichever job takes up most of your week, and build that first. Nothing about the people you help would ever be shown in public.</p>
-
-  <section class="closing">
-    <h2>The same skills, built for your charity, for free.</h2>
-    <p>Thank you for reading. Everything on this page is already running in VuliStudy, and I’d be glad to show you any of it.</p>
-    <p>VuliStudy also demonstrates how I can design and draw original graphics from scratch, creating visuals that suit a product rather than relying on generic templates. I can bring that same creative approach to your website.</p>
-    <p class="note">The screenshots use a test account and made-up names. No real VuliStudy users appear on this page.</p>
+  <section class="section" id="hosting" style="--hm: 2" aria-labelledby="hosting-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5">
+        <div class="section-head">
+          <h2 id="hosting-h">A website that's yours, free to run and awake all day</h2>
+          <p>Everything sits on free accounts in your charity's name. You hold the keys, and I have no access to your data.</p>
+        </div>
+        <ul class="rows">
+          <li><span class="rows__name">Running costs</span><p>None. A custom domain is the one optional cost, paid straight to the domain seller. I take nothing.</p><span class="rows__value">£0</span></li>
+          <li><span class="rows__name">No cold starts</span><p>You may have heard free Render sites fall asleep. Yours won't: my bot pings your server around the clock, and the server keeps your database awake too. Render and Supabase allow this.</p><span class="rows__value">24/7</span></li>
+          <li><span class="rows__name">Your data</span><p>Kept in your own Supabase database. Nothing is shown in public.</p><span class="rows__value">Private</span></li>
+          <li><span class="rows__name">The code</span><p>Open source, or the whole code handed to you.</p><span class="rows__value">Yours</span></li>
+        </ul>
+      </div>
+      <div class="awake span-6 start-7" role="img" aria-label="My bot pings your Render server around the clock; the server keeps your Supabase database awake; GitHub holds your code. All three accounts are in your charity's name.">
+        <div class="awake__node"><span><svg class="ic ic-svg ic-24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2m16 0h2m-7-1v2m-6-2v2"/></svg></span><span><b>My uptime bot</b><small>Runs all day, every day</small></span></div>
+        <div class="awake__link">pings, around the clock</div>
+        <div class="awake__node"><span><img loading="lazy" class="ic ic-32 ic-ink" src="assets/icons/render.svg" alt="" width="32" height="32"></span><span><b>Render</b><small>Your website and server</small></span></div>
+        <div class="awake__link">keeps it awake</div>
+        <div class="awake__node"><span><img loading="lazy" class="ic ic-32" src="assets/icons/supabase.svg" alt="" width="31" height="32"></span><span><b>Supabase</b><small>Your database</small></span></div>
+        <div class="awake__own"><img loading="lazy" class="ic ic-20 ic-ink" src="assets/icons/github.svg" alt="" width="20" height="20"><span>Code on GitHub. All three accounts in your charity's name.</span></div>
+      </div>
+    </div>
   </section>
 
+  <section class="section statement" id="why" data-moment="word-highlight" aria-label="Why I do this">
+    <div class="wrap">
+      <p class="mo-wh__text">I'm not asking to be paid, now or later. I just want real experience, and <strong>building for a charity beats building for nobody</strong>.</p>
+      <p class="statement__by">Ethan Tyagi, BadaDev</p>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5">
+        <div class="section-head">
+          <h2 id="faq-h">Questions</h2>
+          <p>Anything else, just ask.</p>
+        </div>
+        <ul class="reach">
+          <li><img loading="lazy" class="ic" src="assets/icons/gmail.svg" alt="" width="30" height="24"><a href="mailto:thebadadev@gmail.com?subject=A%20question%20about%20a%20website">thebadadev@gmail.com</a></li>
+          <li><img loading="lazy" class="ic" src="assets/icons/discord.svg" alt="" width="30" height="24">Discord: ethangenius</li>
+          <li><img loading="lazy" class="ic" src="assets/icons/itchdotio.svg" alt="" width="27" height="24"><a href="https://badadev.itch.io/">badadev.itch.io</a></li>
+        </ul>
+      </div>
+      <div class="faq span-6 start-7">
+        <div class="faq__item"><h3>Why is the website free?</h3><p>I'm a student and I want real experience building useful things. I'm not asking for money, now or later.</p></div>
+        <div class="faq__item"><h3>Will the website be slow to wake up?</h3><p>No. My bot pings your server around the clock, so the free plan never sleeps, and the server keeps your database awake.</p></div>
+        <div class="faq__item"><h3>Who can see our data and bookings?</h3><p>Only your team. It all sits on accounts in your charity's name, and I have no access to it.</p></div>
+        <div class="faq__item"><h3>Can we try the system before we decide?</h3><p>Yes. I build a prototype first, and I'm happy to show more of my work on a call or in person.</p></div>
+        <div class="faq__item"><h3>Who fixes the system if it breaks?</h3><p>Tell me and I'll fix minor bugs. Everyday changes are done from your admin area, with no code.</p></div>
+        <div class="faq__item"><h3>Can we have the website's source code?</h3><p>Yes. I can make it open source, or hand you the whole code.</p></div>
+      </div>
+    </div>
+  </section>
 </main>
-<footer class="site-note">This is a simple example website, made specifically to show you what I can do through the images and videos on this page.</footer>
+
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Tell me the job that eats your week</h2>
+        <p>Write to thebadadev@gmail.com. I'll build that first, as a prototype you can try.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="mailto:thebadadev@gmail.com?subject=A%20website%20for%20our%20charity">Email Ethan<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="ring" aria-hidden="true"></span>BadaDev</a>
+          <p class="footer__lede">Free websites and systems for UK charities.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>What I build</h3><ul><li><a href="#offer">Websites and systems</a></li><li><a href="#work">VuliStudy</a></li><li><a href="#games">Games</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Demo</h3><ul><li><a href="#demo">Booking demo</a></li><li><a href="#how">How it works</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Hosting</h3><ul><li><a href="#hosting">Costs and data</a></li><li><a href="#hosting">Always on</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Help</h3><ul><li><a href="#faq">Questions</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Ethan Tyagi (BadaDev). Discord: ethangenius</span>
+        <div class="socials"><a href="mailto:thebadadev@gmail.com" aria-label="Email BadaDev"><img loading="lazy" class="ic ic-20" src="assets/icons/gmail.svg" alt="" width="20" height="16"></a><a href="https://badadev.itch.io/" aria-label="BadaDev on itch.io"><img loading="lazy" class="ic ic-20" src="assets/icons/itchdotio.svg" alt="" width="20" height="18"></a></div>
+        <span>VuliStudy screens show a test account and made-up names. Product names and logos are trademarks of their owners.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="demo.js?v=7"></script>
 </body>
 </html>
